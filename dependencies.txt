@@ -18,6 +18,7 @@ mako
 neovim
 networkmanager
 openssh
+otf-commit-mono-nerd
 pavucontrol
 pipewire-pulse
 ripgrep
@@ -27,7 +28,6 @@ sway
 swayidle
 swaylock
 tmux
-ttc-iosevka
 typst
 wl-clipboard
 wmenu

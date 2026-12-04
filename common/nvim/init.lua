@@ -7,7 +7,8 @@ local plugin_table = {
 	-- file manager
 	"https://github.com/stevearc/oil.nvim",
 
-	-- file picker
+	-- TODO: replace with native fuzzy picker
+	-- file picker 
 	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 
@@ -20,8 +21,7 @@ local plugin_table = {
 	-- lsp
 	"https://github.com/neovim/nvim-lspconfig",
 
-	--typst 
-	"https://github.com/chomosuke/typst-preview.nvim",
+	"https://github.com/gelguy/wilder.nvim",
 	-- Compare to ~/.local/share/nvim/site/pack/core/opt for cleanup
 }
 
@@ -59,9 +59,12 @@ opt.title = true
 opt.wrap = false
 opt.breakindent = true
 opt.cmdheight = 1      -- TODO: Find solution for showing important info without > 0
-opt.winborder = "rounded"
+--opt.winborder = "rounded"
 opt.signcolumn = "yes" -- Useful only in combination with diagnostics
 opt.inccommand = "split"
+
+opt.wildmenu = true
+opt.wildoptions = "fuzzy,pum"
 
 
 -- KEYBINDS
@@ -69,9 +72,13 @@ map("n", "<leader>r", "<cmd>source ~/.config/nvim/init.lua<CR>")
 map("n", "<Esc>", "<cmd>nohlsearch<CR>")                        -- Clear search highlights
 map("n", "<leader>td", "<cmd>find TODO.md<CR>")                 -- Clear search highlights
 map("v", "<leader>$", "di$$<esc>hp", { desc = "wrap $selection$" }) -- arch highlights
-map("n", "<leader>M", "<cmd>w<CR><cmd>make<CR>", { desc = "Make Program" })
-map("n", "[d", vim.diagnostic.goto_prev, { desc = "Go to previous Diagnostic Message" })
-map("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next Diagnostic Message" })
+map("n", "<c-s>", "<cmd>w<CR>", { desc = "Make Program" })
+map("n", "<leader>M", "<cmd>w<CR><cmd>make<CR><cmd>copen<CR>", { desc = "Make Program" })
+map("n", "[d", function() vim.diagnostic.jump({count=-1}) end, { desc = "Go to previous Diagnostic Message" })
+map("n", "]d", function() vim.diagnostic.jump({count=1}) end, { desc = "Go to next Diagnostic Message" })
+
+map("n", "[q", "<cmd>cn<CR>", { desc = "Go to next element in quicklist" })
+map("n", "]q", "<cmd>cp<CR>", { desc = "Go to previous element in quicklist" })
 
 vim.keymap.set("n", "<leader>tw", function()
 	vim.wo.wrap = not vim.wo.wrap
@@ -128,7 +135,6 @@ map("n", "<leader>sw", pickers.grep_string, { desc = "[S]earch Current [W]ord", 
 map("n", "<leader>sg", pickers.live_grep, { desc = "[S]earch by [G]rep", })
 map("n", "<leader>sr", pickers.resume, { desc = "[S]earch [R]esume", })
 
-
 map("n", "<leader>sh", pickers.help_tags, { desc = "[S]earch [H]elp", })
 map("n", "<leader>sm", pickers.man_pages, { desc = "[S]earch [M]anuals", })
 
@@ -147,6 +153,14 @@ map("n", "<leader>mgr", function() pickers.live_grep({ cwd = "~/MD/archive" }) e
 
 
 require "comfy-line-numbers".setup()
+
+
+-- Fuzzy finding for command line
+-- inspired by ido mode
+local wilder = require('wilder')
+wilder.setup({
+	modes = {':', '/', '?'},
+})
 
 -- POST PLUGIN LOAD CONFIG
 cmd.colorscheme("zenbones")

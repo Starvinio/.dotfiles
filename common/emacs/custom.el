@@ -6,9 +6,20 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-   '("8bcbf0b528bd5bb55ba7db43fb3bd37a6c6609b1eb3acfa2b8de96ffbb0ec626"
+   '("e8cba528aa84d32d40fec07197fb9c28088b1a2586b5d549e16a97ed820acecd"
+     "e7820b899036ae7e966dcaaec29fd6b87aef253748b7de09e74fdc54407a7a02"
+     "de8f2d8b64627535871495d6fe65b7d0070c4a1eb51550ce258cd240ff9394b0"
+     "1781e8bccbd8869472c09b744899ff4174d23e4f7517b8a6c721100288311fa5"
+     "833ddce3314a4e28411edf3c6efde468f6f2616fc31e17a62587d6a9255f4633"
+     "830877f4aab227556548dc0a28bf395d0abe0e3a0ab95455731c9ea5ab5fe4e1"
+     "7fea145741b3ca719ae45e6533ad1f49b2a43bf199d9afaee5b6135fd9e6f9b8"
+     "8813a8cecba561cd70beca57db753397f13e7fcbe12038472f6a3701382b90eb"
+     "745f8c882e6edae45476e93f7b47c5bd4a4dc98c65494672ddcd291359935a3a"
+     "218c71361fdada068c64beb05005cfd646981a0a9b583f93cb904b01daf9471c"
+     "8bcbf0b528bd5bb55ba7db43fb3bd37a6c6609b1eb3acfa2b8de96ffbb0ec626"
      "e13beeb34b932f309fb2c360a04a460821ca99fe58f69e65557d6c1b10ba18c7" default))
- '(package-selected-packages '(evil gruber-darker-theme magit)))
+ '(package-selected-packages
+   '(doric-themes evil magit markdown-mode smex)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
