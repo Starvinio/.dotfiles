@@ -34,7 +34,7 @@
 
 (setopt ring-bell-function 'ignore)
 
-(;; Disable automatic #filename# files.
+;; Disable automatic #filename# files.
 (setq auto-save-default nil)
 
 ;; Disable filename~ backup files.
@@ -53,6 +53,7 @@
 (scroll-bar-mode 0)
 (blink-cursor-mode 0)
 
+
 ;; ido mode
 (require 'ido)
 (ido-mode 1)
@@ -69,15 +70,33 @@
 (setopt line-number-mode t)                        ; Show current line in modeline
 (setopt column-number-mode t)                      ; Show column as well
 
-;; font and theme
-(add-to-list 'default-frame-alist `(font . "CommitMono Nerd Font-16"))
-(load-theme 'doric-obsidian t) ;; good themes: Doric Marble/Obsidian
+(load-theme 'modus-operandi :no-confirm)
+(add-to-list 'default-frame-alist `(font . "Iosevka-17"))
 (setq-default bidi-paragraph-direction 'left-to-right)
 (setq bidi-inhibit-bpa t)
-(set-face-attribute 'mode-line nil :height 0.85)
-(set-face-attribute 'mode-line-inactive nil :height 0.85)
 
-(windmove-default-keybindings 'control)
+;; Customize Org mode appearance
+(add-hook 'org-mode-hook #'visual-line-mode)
+
+(custom-set-faces
+ '(org-level-1 ((t (:height 1.6 :weight bold))))
+ '(org-level-2 ((t (:height 1.4 :weight bold))))
+ '(org-level-3 ((t (:height 1.2 :weight bold))))
+ '(org-level-4 ((t (:height 1.1 :weight semi-bold))))
+ '(org-level-5 ((t (:height 1.0 :weight semi-bold))))
+ '(org-level-6 ((t (:height 1.0 :weight normal))))
+ '(org-level-7 ((t (:height 1.0 :weight normal))))
+ '(org-level-8 ((t (:height 1.0 :weight normal))))
+)
+
+(with-eval-after-load 'org
+  ;; Use dvisvgm for SVG previews
+  (setq org-preview-latex-default-process 'dvisvgm)
+
+  ;; Increase equation preview size
+  (setq org-format-latex-options
+        (plist-put org-format-latex-options :scale 1.8)))
+
 
 (setopt window-combination-resize t)
 
@@ -122,34 +141,16 @@
   :ensure t
   )
 
-;; ===========================================================================
-;; EVIL: the only package added. Everything else stays stock Emacs.
-;; ===========================================================================
-;; Evil gives you vi's modal editing inside Emacs. It does NOT replace Emacs's
-;; commands: C-x b, C-x C-f, M-x, dired etc. all still exist and are what you
-;; are here to learn. Escape hatch: C-z toggles "Emacs state", where every vi
-;; key is off and you get pure Emacs. If evil ever fights a buffer, press C-z.
-;;
-;; Deliberately NOT installed (each would hide Emacs from you, which defeats
-;; the trial): evil-collection (rebinds dozens of modes), a SPC leader key
-;; (general.el / evil-leader), undo-tree, magit, vertico/consult. Revisit
-;; them after the verdict, not during the trial.
+(use-package typst-ts-mode
+  :ensure t
+  )
 
 ;; Workaround for evil 1.15.0 / Emacs 31.
 (defvar evil-mode-buffers '())
 
 (use-package evil
-  ;; Installs evil from NonGNU ELPA on first start (it is in Emacs's default
-  ;; package-archives, so no MELPA setup is needed). It also pulls in goto-chg,
-  ;; which evil needs for `g;', `g,' and the `.' register. On a new machine
-  ;; this one line rebuilds the setup. First launch needs network, and it
-  ;; writes to custom.el, so do it inside an unlocked Sunday block.
   :ensure t
 
-  ;; :init runs BEFORE evil loads. evil-want-C-u-scroll genuinely must be set
-  ;; here: evil reads it while building its keymaps, so setting it in :config
-  ;; would silently do nothing. The other two would also work later, but all
-  ;; evil options live together here so there is one place to look.
   :init
   ;; EXPERIMENTAL: use emacs bindings for all non-text buffers
   (setopt evil-default-state 'emacs)
@@ -160,17 +161,15 @@
   ;; Evil's default is the older vi behaviour, where Y == yy.
   (setopt evil-want-Y-yank-to-eol t)
   ;; Real undo/redo (u and C-r) using Emacs's own built-in undo-redo (Emacs 28+).
-  ;; This is what keeps the setup package-free: no undo-tree needed. Without
-  ;; this evil falls back to plain Emacs undo and C-r has nothing to redo with.
   (setopt evil-undo-system 'undo-redo)
 
   ;; Use native vim bindings for window management
   (setopt evil-want-C-w-in-emacs-state t)
-  (setopt evil-want-C-w-delete nil)
+  (setopt evil-want-C-w-delete t)
   (setopt evil-vsplit-window-right t)
   (setopt evil-split-window-below t)
 
-  ;; Make evil not have to use g-[mov] to move in vis-l
+  ;; Make evil not have to use g-[j|k] to move in vis-l
   (setopt evil-respect-visual-line-mode t)
 
   ;; Make emacs treat words more like vim
@@ -181,7 +180,17 @@
   (evil-set-initial-state 'conf-mode 'normal)
   (evil-set-initial-state 'fundamental-mode 'normal)
   (evil-set-initial-state 'git-commit-mode 'emacs)
+  (evil-set-initial-state 'compilation-mode 'emacs)
   (defalias #'forward-evil-word #'forward-evil-symbol)
+
+  ;; ;; This is huge: Different cursor color for emacs mode
+  ;; (setq
+  ;;  evil-normal-state-cursor  '(box "#1565c0")
+  ;;  evil-insert-state-cursor  '(bar "#1565c0")
+  ;;  evil-visual-state-cursor  '(box "#1565c0")
+  ;;   ;; use default for emacs in case config breaks
+  ;;  evil-emacs-state-cursor   nil) 
+
   (evil-mode 1))
 
 

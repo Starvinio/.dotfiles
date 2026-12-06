@@ -18,7 +18,8 @@ mako
 neovim
 networkmanager
 openssh
-otf-commit-mono-nerd
+ttc-iosevka
+ttf-iosevka-nerd
 pavucontrol
 pipewire-pulse
 ripgrep
