@@ -24,10 +24,6 @@
       "rev": "40aedd8a68c78a656a10a8d62d80c54af59420fb",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
     },
-    "wilder.nvim": {
-      "rev": "679f348dc90d80ff9ba0e7c470c40a4d038dcecf",
-      "src": "https://github.com/gelguy/wilder.nvim"
-    },
     "zenbones.nvim": {
       "rev": "8304d8df9b823ff11e103afa62f38c39f534abe6",
       "src": "https://github.com/zenbones-theme/zenbones.nvim"

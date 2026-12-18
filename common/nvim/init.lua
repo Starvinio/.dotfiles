@@ -21,64 +21,60 @@ local plugin_table = {
 	-- lsp
 	"https://github.com/neovim/nvim-lspconfig",
 
-	"https://github.com/gelguy/wilder.nvim",
 	-- Compare to ~/.local/share/nvim/site/pack/core/opt for cleanup
 }
 
 -- LSP Table
 local lsp_table = {
-	"lua_ls",
-	"ccls",
-	"rust_analyzer",
-	"tinymist",
+	--"lua_ls",
+	--"ccls",
+	--"rust_analyzer",
+	--"tinymist",
 }
 
--- LOCAL BINDINGS FOR CONCISENESS
-local opt = vim.opt
-local map = vim.keymap.set
-local cmd = vim.cmd
 
 -- DEFAULT TAB LENGTH WHEN NOT SPECIFIED PER-FILETYPE
 local tab_len = 4
 
-
 -- OPTIONS
-opt.tabstop = tab_len
-opt.shiftwidth = tab_len
-opt.mouse = "a"
-opt.scrolloff = 10
+vim.opt.tabstop = tab_len
+vim.opt.shiftwidth = tab_len
+vim.opt.mouse = "a"
+vim.opt.scrolloff = 10
 
-opt.undofile = true -- Save undo history
-opt.confirm = true
-opt.swapfile = false
+vim.opt.undofile = true -- Save undo history
+vim.opt.confirm = true
+vim.opt.swapfile = false
+vim.opt.history = 10000 -- Store command line history
 
-opt.number = true
-opt.relativenumber = true
-opt.cursorline = true
-opt.title = true
-opt.wrap = false
-opt.breakindent = true
-opt.cmdheight = 1      -- TODO: Find solution for showing important info without > 0
---opt.winborder = "rounded"
-opt.signcolumn = "yes" -- Useful only in combination with diagnostics
-opt.inccommand = "split"
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.cursorline = true
+vim.opt.title = true
+vim.opt.wrap = false
+vim.opt.breakindent = true
+vim.opt.cmdheight = 1      -- TODO: Find solution for showing important info without > 0
+vim.opt.winborder = "rounded"
+vim.opt.signcolumn = "yes" -- Useful only in combination with diagnostics
+vim.opt.inccommand = "split"
 
-opt.wildmenu = true
-opt.wildoptions = "fuzzy,pum"
+vim.opt.wildmenu = true 
+vim.opt.wildoptions = "fuzzy,pum"
 
 
 -- KEYBINDS
-map("n", "<leader>r", "<cmd>source ~/.config/nvim/init.lua<CR>")
-map("n", "<Esc>", "<cmd>nohlsearch<CR>")                        -- Clear search highlights
-map("n", "<leader>td", "<cmd>find TODO.md<CR>")                 -- Clear search highlights
-map("v", "<leader>$", "di$$<esc>hp", { desc = "wrap $selection$" }) -- arch highlights
-map("n", "<c-s>", "<cmd>w<CR>", { desc = "Make Program" })
-map("n", "<leader>M", "<cmd>w<CR><cmd>make<CR><cmd>copen<CR>", { desc = "Make Program" })
-map("n", "[d", function() vim.diagnostic.jump({count=-1}) end, { desc = "Go to previous Diagnostic Message" })
-map("n", "]d", function() vim.diagnostic.jump({count=1}) end, { desc = "Go to next Diagnostic Message" })
+vim.keymap.set("n", "<leader>r", "<cmd>source ~/.config/nvim/init.lua<CR>")
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")                        -- Clear search highlights
+vim.keymap.set("n", "<leader>td", "<cmd>find TODO.md<CR>")                 -- Clear search highlights
 
-map("n", "[q", "<cmd>cn<CR>", { desc = "Go to next element in quicklist" })
-map("n", "]q", "<cmd>cp<CR>", { desc = "Go to previous element in quicklist" })
+vim.keymap.set("v", "<leader>$", "di$$<esc>hp", { desc = "wrap $selection$" }) -- arch highlights
+
+vim.keymap.set("n", "<leader>M", "<cmd>w<CR><cmd>make<CR>", { desc = "Make Program" })
+vim.keymap.set("n", "<leader>q", "<cmd>copen<CR>", { desc = "Open Quickfix list" })
+vim.keymap.set("n", "[q", "<cmd>cn<CR>", { desc = "Go to next element in quicklist" })
+vim.keymap.set("n", "]q", "<cmd>cp<CR>", { desc = "Go to previous element in quicklist" })
+vim.keymap.set("n", "[d", function() vim.diagnostic.jump({count=-1}) end, { desc = "Go to previous Diagnostic Message" })
+vim.keymap.set("n", "]d", function() vim.diagnostic.jump({count=1}) end, { desc = "Go to next Diagnostic Message" })
 
 vim.keymap.set("n", "<leader>tw", function()
 	vim.wo.wrap = not vim.wo.wrap
@@ -95,11 +91,12 @@ end, { desc = "[T]oggle [W]rap" })
 -- PLUGIN IMPORTS
 vim.pack.add(plugin_table)
 
+vim.cmd.colorscheme("zenbones")
 
 -- LSP
-vim.lsp.enable(lsp_table)
+--vim.lsp.enable(lsp_table)
 
-map("n", "<leader>lf", function()
+vim.keymap.set("n", "<leader>lf", function()
 	vim.lsp.buf.format()
 	print("Document formatted!")
 end, { desc = "[L]SP [F]ormat" })
@@ -109,7 +106,6 @@ end, { desc = "[L]SP [F]ormat" })
 require "oil".setup({
 	default_file_explorer = true,
 	columns = {
-		--"icon",
 		"permissions",
 		"size",
 		"mtime",
@@ -119,59 +115,32 @@ require "oil".setup({
 		show_hidden = false,
 	},
 })
-map("n", "-", "<cmd>Oil<CR>", { desc = "Open file explorer" })
+vim.keymap.set("n", "-", "<cmd>Oil<CR>", { desc = "Open file explorer" })
 
 
 -- TELESCOPE
 local pickers = require "telescope.builtin"
 
 -- Emacs horizontal movement
-map("i", "<c-f>", "<Right>", { desc = "[S]earch Buffers", })
-map("i", "<c-b>", "<Left>", { desc = "[S]earch Buffers", })
--- map("n", "<leader>sp", pickers.builtin, { desc = "[S]earch Builtin [P]ickers", })
-map("n", "<leader><leader>", pickers.buffers, { desc = "[S]earch Buffers", })
-map("n", "<leader>sf", pickers.find_files, { desc = "[S]earch [F]iles", })
-map("n", "<leader>sw", pickers.grep_string, { desc = "[S]earch Current [W]ord", })
-map("n", "<leader>sg", pickers.live_grep, { desc = "[S]earch by [G]rep", })
-map("n", "<leader>sr", pickers.resume, { desc = "[S]earch [R]esume", })
+-- vim.keymap.set("n", "<leader>sp", pickers.builtin, { desc = "[S]earch Builtin [P]ickers", })
+vim.keymap.set("n", "<leader><leader>", pickers.buffers, { desc = "[S]earch Buffers", })
+vim.keymap.set("n", "<leader>sf", pickers.find_files, { desc = "[S]earch [F]iles", })
+vim.keymap.set("n", "<leader>sw", pickers.grep_string, { desc = "[S]earch Current [W]ord", })
+vim.keymap.set("n", "<leader>sg", pickers.live_grep, { desc = "[S]earch by [G]rep", })
+vim.keymap.set("n", "<leader>sr", pickers.resume, { desc = "[S]earch [R]esume", })
 
-map("n", "<leader>sh", pickers.help_tags, { desc = "[S]earch [H]elp", })
-map("n", "<leader>sm", pickers.man_pages, { desc = "[S]earch [M]anuals", })
+vim.keymap.set("n", "<leader>sh", pickers.help_tags, { desc = "[S]earch [H]elp", })
+vim.keymap.set("n", "<leader>sm", pickers.man_pages, { desc = "[S]earch [M]anuals", })
 
 -- CUSTOM CWD
---map("n", "<leader>sd", function() pickers.find_files({ cwd = "~/.dotfiles" }) end,
---alias swayconf="nvim ~/.config/sway/config"
---{ desc = "[S]earch [D]otfiles", })
-map("n", "<leader>mfa", function() pickers.find_files({ cwd = "~/MD/active" }) end,
+vim.keymap.set("n", "<leader>mfa", function() pickers.find_files({ cwd = "~/MD/active" }) end,
 	{ desc = "[M]arkdown [F]iles [A]ctive", })
-map("n", "<leader>mga", function() pickers.live_grep({ cwd = "~/MD/active" }) end,
+vim.keymap.set("n", "<leader>mga", function() pickers.live_grep({ cwd = "~/MD/active" }) end,
 	{ desc = "[M]arkdown [G]rep [A]ctive", })
-map("n", "<leader>mfr", function() pickers.find_files({ cwd = "~/MD/archive" }) end,
+vim.keymap.set("n", "<leader>mfr", function() pickers.find_files({ cwd = "~/MD/archive" }) end,
 	{ desc = "[M]arkdown [F]iles a[R]chived", })
-map("n", "<leader>mgr", function() pickers.live_grep({ cwd = "~/MD/archive" }) end,
+vim.keymap.set("n", "<leader>mgr", function() pickers.live_grep({ cwd = "~/MD/archive" }) end,
 	{ desc = "[M]arkdown [G]rep a[R]chived", })
 
 
 require "comfy-line-numbers".setup()
-
-
--- Fuzzy finding for command line
--- inspired by ido mode
-local wilder = require('wilder')
-wilder.setup({
-	modes = {':', '/', '?'},
-})
-
--- POST PLUGIN LOAD CONFIG
-cmd.colorscheme("zenbones")
-
-
--- CUSTOM FILETYPE HANDLING
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "markdown", "text" },
-	callback = function()
-		vim.wo.wrap = true
-		vim.wo.linebreak = true
-		vim.wo.breakindent = true
-	end,
-})

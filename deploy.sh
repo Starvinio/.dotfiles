@@ -27,8 +27,6 @@ if [ $machine_id == "1" ]; then
 elif [ $machine_id == "2" ]; then
 	ln -sfnv "$LAPTOP/foot" ~/.config/foot
 	ln -sfnv "$LAPTOP/sway" ~/.config/sway
-	ln -sfnv "$LAPTOP/niri" ~/.config/niri
-	ln -sfnv "$LAPTOP/waybar" ~/.config/waybar
 	echo "laptop" > "$DOTFILES/.machine"
 	echo Applying laptop configuration
 fi
@@ -38,12 +36,7 @@ ln -sfnv "$COMMON/bashrc.sh" ~/.bashrc
 ln -sfnv "$COMMON/nvim-foot.desktop" ~/.local/share/applications/nvim-foot.desktop
 ln -sfnv "$COMMON/mimeapps.list" ~/.config/mimeapps.list
 ln -sfnv "$COMMON/gitconfig" ~/.gitconfig
-ln -sfnv "$COMMON/calcurse/" ~/.config/calcurse
 ln -sfnv "$COMMON/fuzzel/" ~/.config/fuzzel
 ln -sfnv "$COMMON/nvim/" ~/.config/nvim
 ln -sfnv "$COMMON/tmux.conf" ~/.tmux.conf
 ln -sfnv "$COMMON/zathura" ~/.config/zathura
-ln -sfnv "$COMMON/emacs" ~/.config/emacs
-
-
-

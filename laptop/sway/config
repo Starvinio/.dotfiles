@@ -196,28 +196,28 @@ bar {
     # When the status_command prints a new line to stdout, swaybar updates.
     # The default just shows the current date and time.
 
-	position top
-    status_command ~/.config/sway/status-improved.sh
-    #status_command ~/Code/smollbarr/smollbarr
+	position bottom
+    # status_command ~/.config/sway/status-improved.sh
+    status_command ~/.SRC/smollbarr/smollbarr
 	colors {
         background         $BLACK
         statusline         $LGREY
 
-        # border             background  text
-        focused_workspace   $BRIGHT       $BLACK   $WHITE
-        inactive_workspace  $DGREY       $DARK   $LGREY
-        urgent_workspace    #ff5f59    #ff5f59    #000000
-        binding_mode    #ff5f59    #ff5f59    #000000
+        # class             border     background   text
+        focused_workspace   $BRIGHT    $BLACK       $BRIGHT
+        inactive_workspace  $DGREY     $DARK        $LGREY
+        urgent_workspace    #ff5f59    #ff5f59      #000000
+        binding_mode        #ff5f59    #ff5f59      #000000
     } 
 }
 
 ## background
 # output * bg #d1d5da solid_color
  
-# class                 	border    bg	    text      indicator c_border
-client.focused           $BRIGHT    $BLACK      $WHITE   $WHITE     $BRIGHT
-client.unfocused         $DGREY     $DARK       $LGREY   $DGREY     $DGREY
-client.focused_inactive  $BORDER    $DARK       $LGREY   $BORDER    $BORDER
-client.urgent #ff5f59 #000000 #ffffff #ff5f59 #ff5f59
+# class                  border     bg	        text     indicator   c_border
+client.focused           $BRIGHT    $BLACK      $BRIGHT  $BRIGHT     $BRIGHT
+client.unfocused         $DGREY     $DARK       $LGREY   $DGREY      $DGREY
+client.focused_inactive  $BORDER    $DARK       $LGREY   $BORDER     $BORDER
+client.urgent            #ff5f59    #000000     #ffffff  #ff5f59     #ff5f59
 
 include /etc/sway/config.d/*
