@@ -14,10 +14,6 @@ local plugin_table = {
 
 	"https://github.com/mluders/comfy-line-numbers.nvim",
 
-	-- colorscheme
-	"https://github.com/zenbones-theme/zenbones.nvim",
-	"https://github.com/rktjmp/lush.nvim", -- runtime dep
-
 	-- lsp
 	"https://github.com/neovim/nvim-lspconfig",
 
@@ -91,7 +87,7 @@ end, { desc = "[T]oggle [W]rap" })
 -- PLUGIN IMPORTS
 vim.pack.add(plugin_table)
 
-vim.cmd.colorscheme("zenbones")
+vim.cmd.colorscheme("lunaperche")
 
 -- LSP
 --vim.lsp.enable(lsp_table)
