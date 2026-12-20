@@ -32,6 +32,8 @@
 ;; Use four spaces as the general programming indentation default.
 (setq-default standard-indent 4)
 
+(setopt sentence-end-double-space nil)
+
 ;; reindent lines after certain edits.
 (electric-indent-mode 1)
 (electric-pair-mode 1)
@@ -41,9 +43,10 @@
 (setq c-default-style "python"
       c-basic-offset 4)
 
-
 ;; fido mode
-(fido-mode 1)
+(require 'ido)
+(ido-mode 1) ;; Find Files and Buffers
+(fido-mode 1) ;; Command Completion
 (fido-vertical-mode 1)
 (setopt ido-enable-flex-matching t)
 
@@ -52,6 +55,12 @@
   (which-key-mode))
 
 (use-package typst-ts-mode
+  :config
+  (setq typst-ts-math-script-display '(nil . nil))
+  ;; Restore normal font size.
+  (with-eval-after-load 'typst-ts-mode
+    (set-face-attribute 'typst-ts-subscript-face nil :height 1.0)
+    (set-face-attribute 'typst-ts-superscript-face nil :height 1.0))
   :ensure t)
 
 (use-package markdown-mode

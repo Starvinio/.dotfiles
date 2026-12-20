@@ -1,0 +1,12 @@
+1 compare 'fido-vertical-mode to regular 'fido-mode
+2 learn ido keybinds
+2 learn magit
+2.2 learn dired
+3 investigate monitor-dpi scaling issue
+3 make terminal/zathura theme more cohesive with emacs
+9 learn about org mode in detail
+9 quicknote replacement inside emacs (preferably inside the minibuffer as a callable function) + integreation with 'M-x remember-notes'
+z emacs anki
+z emacs debugger
+z multicursors emacs
+z pdf in emacs?
